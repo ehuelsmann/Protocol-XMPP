@@ -4,6 +4,7 @@ requires 'Future', '>= 0.29';
 requires 'Mixin::Event::Dispatch', '>= 1.000';
 requires 'Authen::SASL', '>= 2.000';
 requires 'MIME::Base64', 0;
+requires 'Digest::SHA', 0;
 requires 'XML::LibXML::SAX::ChunkParser', '>= 0.00003';
 requires 'XML::SAX', 0;
 requires 'Module::Load', 0;

@@ -17,6 +17,7 @@ my %WriteMakefileArgs = (
   "NAME" => "Protocol::XMPP",
   "PREREQ_PM" => {
     "Authen::SASL" => "2.000",
+    "Digest::SHA" => 0,
     "Future" => "0.29",
     "MIME::Base64" => 0,
     "Mixin::Event::Dispatch" => "1.000",
@@ -46,6 +47,7 @@ my %WriteMakefileArgs = (
 
 my %FallbackPrereqs = (
   "Authen::SASL" => "2.000",
+  "Digest::SHA" => 0,
   "ExtUtils::MakeMaker" => 0,
   "File::Spec" => 0,
   "Future" => "0.29",
