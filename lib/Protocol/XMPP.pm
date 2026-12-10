@@ -25,12 +25,12 @@ Protocol::XMPP - Protocol-level support for XMPP interaction
  # Client stream usage remains unchanged.
 
  my $component = Protocol::XMPP::Component::Stream->new(
- 	hostname => '127.0.0.1',
- 	domain => 'weather.example.test',
- 	secret => 'shared-secret',
- 	on_queued_write => sub {
- 		# Flush queued writes to your TCP socket.
- 	},
+        hostname => '127.0.0.1',
+        domain => 'weather.example.test',
+        secret => 'shared-secret',
+        on_queued_write => sub {
+                # Flush queued writes to your TCP socket.
+        },
  );
 
  $component->write_text($_) for @{$component->preamble};
@@ -55,14 +55,13 @@ data over the connection and process received data.
 
 
 For XEP-0114 external components, use L<Protocol::XMPP::Component::Stream>.
-That class provides C<jabber:component:accept> stream preamble handling,
-handshake authentication using C<sha1_hex(stream_id . secret)>, and emits
-C<component_ready>/C<component_auth_failed> plus compatibility
-C<login_success>/C<login_fail> events.
+That class provides stream preamble handling for C<jabber:component:accept> and
+C<jabber:component:connect>, handshake authentication using
+C<sha1_hex(stream_id . secret)>, and emits C<component_ready>/C<component_auth_failed>
+plus compatibility C<login_success>/C<login_fail> events.
 
-This distribution's initial component implementation is strict and intentionally
-limited to outbound C<jabber:component:accept> behavior. It does not negotiate
-SASL or TLS as part of the component handshake flow.
+Component mode is strict and outbound-only for this release. It does not negotiate
+SASL or TLS as part of the component handshake flow as XEP-0114 does not specify either.
 
 =head1 IMPLEMENTATION
 

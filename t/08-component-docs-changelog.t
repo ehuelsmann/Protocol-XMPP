@@ -138,14 +138,18 @@ my $component_stream_doc = slurp_file('lib/Protocol/XMPP/Component/Stream.pm');
 like($component_stream_doc, qr/=head1 SYNOPSIS/, 'component stream POD includes SYNOPSIS section');
 like($component_stream_doc, qr/XEP-0114 external component stream support/, 'component stream POD describes XEP-0114 purpose');
 like($component_stream_doc, qr/component_auth_failed/, 'component stream POD documents auth failure event');
+like($component_stream_doc, qr/jabber:component:connect/, 'component stream POD documents connect namespace support');
+like($component_stream_doc, qr/component_profile\s*=>\s*'connect'/, 'component stream POD includes connect profile usage example');
 
 my $top_level_doc = slurp_file('lib/Protocol/XMPP.pm');
 like($top_level_doc, qr/Protocol::XMPP::Component::Stream/, 'top-level POD includes component stream reference');
-like($top_level_doc, qr/jabber:component:accept/, 'top-level POD documents component namespace scope');
+like($top_level_doc, qr/jabber:component:accept/, 'top-level POD documents accept namespace scope');
+like($top_level_doc, qr/jabber:component:connect/, 'top-level POD documents connect namespace scope');
 like($top_level_doc, qr/does not negotiate\s+SASL or TLS/, 'top-level POD documents baseline handshake limitations');
 
 my $changes = slurp_file('Changes');
 like($changes, qr/\{\{\$NEXT\}\}[\s\S]*XEP-0114 external component support/s, 'Changes tracks XEP-0114 component support under NEXT');
 like($changes, qr/\{\{\$NEXT\}\}[\s\S]*Protocol::XMPP::Component::Stream POD/s, 'Changes tracks new component stream POD documentation under NEXT');
+like($changes, qr/\{\{\$NEXT\}\}[\s\S]*connect profile baseline selectable without experimental mode/s, 'Changes tracks connect baseline mode finalization under NEXT');
 
 done_testing;
